@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CUSTOMIZE: Browser tab title -->
+    <title>Will You Be My Valentine? 💝</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <!-- Hearts and bears will be added here by JavaScript -->
+    </div>
+
+    <!-- ===== PIN LOCK SCREEN ===== -->
+    <div id="pinLockScreen" class="pin-lock-screen hidden">
+        <div class="pin-lock-card">
+            <div class="pin-lock__icon">🔐</div>
+            <h2 class="pin-lock__title" id="pinLockTitle"></h2>
+            <p class="pin-lock__subtitle" id="pinLockSubtitle"></p>
+            <div class="pin-lock__input-group">
+                <input type="password" class="pin-lock__input" id="pinInput" maxlength="10" autocomplete="off">
+                <button class="pin-lock__btn" id="pinSubmitBtn">🔓 Mở</button>
+            </div>
+            <p class="pin-lock__error hidden" id="pinError"></p>
+            <p class="pin-lock__hint" id="pinHint"></p>
+        </div>
+    </div>
+
+    <!-- ===== LANDING PAGE ===== -->
+    <div id="landingPage" class="landing-page">
+        <div class="landing-card">
+            <div class="couple-icon"> 👩‍❤️‍👨 </div>
+            <h1 class="couple-names" id="coupleNames"></h1>
+            <p class="landing-subtitle" id="landingSubtitle"></p>
+
+            <!-- Daily Love Quote -->
+            <div class="daily-quote" id="dailyQuote">
+                <span class="daily-quote__icon">💬</span>
+                <p class="daily-quote__text" id="dailyQuoteText"></p>
+            </div>
+
+            <!-- Love counter -->
+            <div class="love-counter">
+                <div class="counter-row">
+                    <div class="counter-block">
+                        <span class="counter-num" id="counterDays">0</span>
+                        <span class="counter-unit">ngày</span>
+                    </div>
+                    <div class="counter-block">
+                        <span class="counter-num" id="counterHours">0</span>
+                        <span class="counter-unit">giờ</span>
+                    </div>
+                    <div class="counter-block">
+                        <span class="counter-num" id="counterMins">0</span>
+                        <span class="counter-unit">phút</span>
+                    </div>
+                    <div class="counter-block">
+                        <span class="counter-num" id="counterSecs">0</span>
+                        <span class="counter-unit">giây</span>
+                    </div>
+                </div>
+                <p class="counter-label" id="counterLabel"></p>
+            </div>
+
+            <!-- Next Event Countdown -->
+            <div class="next-event" id="nextEvent">
+                <div class="next-event__header">
+                    <span class="next-event__emoji" id="nextEventEmoji">🎉</span>
+                    <span class="next-event__title" id="nextEventTitle"></span>
+                </div>
+                <div class="next-event__countdown">
+                    <span class="next-event__days" id="nextEventDays">0</span>
+                    <span class="next-event__label">ngày nữa</span>
+                </div>
+            </div>
+
+            <div class="landing-actions">
+                <!-- Featured duo: Valentine + Cột mốc -->
+                <div class="landing-duo">
+                    <button class="landing-featured valentine-featured" id="goValentineBtn">
+                        <span class="landing-featured__emoji">💝</span>
+                        <span class="landing-featured__label">Valentine 2026</span>
+                    </button>
+                    <button class="landing-featured timeline-featured" id="goTimelineBtn">
+                        <span class="landing-featured__emoji">📅</span>
+                        <span class="landing-featured__label">Cột mốc</span>
+                    </button>
+                </div>
+
+                <!-- Quick access grid -->
+                <div class="landing-grid">
+                    <button class="landing-tile apology-tile" id="goApologyBtn">
+                        <span class="landing-tile__emoji">🧸💌</span>
+                        <span class="landing-tile__label">Trạm làm hoà</span>
+                    </button>
+                    <button class="landing-tile lovelist-tile" id="goLoveReasonsBtn">
+                        <span class="landing-tile__emoji">💖</span>
+                        <span class="landing-tile__label">Điều yêu ở em</span>
+                    </button>
+                    <button class="landing-tile memory-tile" id="goMemoryBtn">
+                        <span class="landing-tile__emoji">📸</span>
+                        <span class="landing-tile__label">Ký ức</span>
+                    </button>
+                    <button class="landing-tile spinner-tile" id="goDateSpinnerBtn">
+                        <span class="landing-tile__emoji">🎲</span>
+                        <span class="landing-tile__label">Hẹn hò</span>
+                    </button>
+                    <button class="landing-tile quiz-tile" id="goQuizBtn">
+                        <span class="landing-tile__emoji">🧩</span>
+                        <span class="landing-tile__label">Quiz</span>
+                    </button>
+                    <button class="landing-tile message-tile" id="goMessageBtn">
+                        <span class="landing-tile__emoji">💌</span>
+                        <span class="landing-tile__label">Hộp thư</span>
+                    </button>
+                    <button class="landing-tile bucket-tile" id="goBucketBtn">
+                        <span class="landing-tile__emoji">🪣</span>
+                        <span class="landing-tile__label">Bucket List</span>
+                    </button>
+                    <button class="landing-tile stats-tile" id="goStatsBtn">
+                        <span class="landing-tile__emoji">📊</span>
+                        <span class="landing-tile__label">Thống kê</span>
+                    </button>
+                    <button class="landing-tile dna-tile" id="goLoveDnaBtn">
+                        <span class="landing-tile__emoji">🧬</span>
+                        <span class="landing-tile__label">DNA Tình yêu</span>
+                    </button>
+                    <button class="landing-tile promise-tile" id="goPromiseBtn">
+                        <span class="landing-tile__emoji">🤝</span>
+                        <span class="landing-tile__label">Lời hứa</span>
+                    </button>
+                    <button class="landing-tile redthread-tile" id="goRedThreadBtn">
+                        <span class="landing-tile__emoji">🔴</span>
+                        <span class="landing-tile__label">Chỉ đỏ</span>
+                    </button>
+                    <button class="landing-tile mirror-tile" id="goMirrorBtn">
+                        <span class="landing-tile__emoji">🪞</span>
+                        <span class="landing-tile__label">Gương phản chiếu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timed Letter Preview -->
+            <div class="timed-letter-preview hidden" id="timedLetterPreview">
+                <span class="timed-letter-preview__icon">💌</span>
+                <div class="timed-letter-preview__info">
+                    <p class="timed-letter-preview__title" id="timedLetterPreviewTitle"></p>
+                    <p class="timed-letter-preview__countdown" id="timedLetterPreviewCountdown"></p>
+                </div>
+                <button class="timed-letter-preview__btn hidden" id="timedLetterOpenBtn">🔓 Mở thư</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player (global, floats on all pages) -->
+    <div id="musicControls" class="music-controls">
+        <button id="musicToggle" class="music-btn">🎵 Play Music</button>
+        <audio id="bgMusic" loop>
+            <source id="musicSource" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- ===== VALENTINE FLOW (existing, hidden by default) ===== -->
+    <div id="valentineFlow" class="hidden">
+
+    <!-- Back button (floats top-left) -->
+    <button class="back-btn" id="backFromValentine">
+        <span class="back-btn__arrow">‹</span>
+        <span class="back-btn__text">Quay lại</span>
+    </button>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <h1 id="valentineTitle"></h1>
+
+        <!-- First Question -->
+        <div class="question-section" id="question1">
+            <h2 id="question1Text"></h2>
+            <button class="cute-btn" onclick="moveButton(this)" id="yesBtn1"></button>
+            <button class="cute-btn" onclick="moveButton(this)" id="noBtn1"></button>
+            <!-- CUSTOMIZE: Secret answer text -->
+            <div class="secret-answer">
+                <button class="cute-btn special" onclick="showNextQuestion(2)" id="secretAnswerBtn"></button>
+            </div>
+        </div>
+
+        <!-- Second Question (Love Meter) -->
+        <div class="question-section hidden" id="question2">
+            <h2 id="question2Text"></h2>
+            <!-- Love meter settings: min="0" max="10000" -->
+            <div class="love-meter">
+                <input type="range" min="0" max="10000" value="100" class="slider" id="loveMeter">
+                <p>
+                    <span class="love-value-container"><span id="startText"></span> (<span id="loveValue">100</span>%)</span>
+                    <span id="extraLove" class="hidden"></span>
+                </p>
+            </div>
+            <button class="cute-btn" onclick="showNextQuestion(3)" id="nextBtn"></button>
+        </div>
+
+        <!-- Final Question -->
+        <div class="question-section hidden" id="question3">
+            <h2 id="question3Text"></h2>
+            <button class="cute-btn final-yes" onclick="celebrate()" id="yesBtn3"></button>
+            <button class="cute-btn" onclick="moveButton(this)" id="noBtn3"></button>
+        </div>
+
+        <!-- CUSTOMIZE: Celebration message -->
+        <div class="celebration hidden" id="celebration">
+            <h2 id="celebrationTitle"></h2>
+            <p class="celebration-text" id="celebrationMessage"></p>
+            <p class="celebration-text" id="celebrationEmojis"></p>
+            <!-- New: show configured photos/videos -->
+            <div class="celebration-actions">
+                <button class="cute-btn" id="showMediaBtn">Zợ ơi bấm nút này 🎁💖🤗💝💋❤️💕</button>
+                <button class="cute-btn letter-btn" id="showLetterBtn">💌 Đọc thư</button>
+                <button class="cute-btn anniv-letter-btn" id="showAnnivLetterBtn">💌 Thư kỷ niệm</button>
+            </div>
+            <div id="mediaGallery" class="media-gallery hidden" aria-hidden="true"></div>
+        </div>
+
+        <!-- Media modal popup -->
+        <div id="mediaModal" class="media-modal hidden" aria-hidden="true">
+            <div id="mediaModalOverlay" class="media-modal__overlay"></div>
+            <div class="media-modal__content" role="dialog" aria-modal="true">
+                <button id="closeMediaModal" class="modal-close" aria-label="Close media">✕</button>
+                <div class="modal-header">
+                    <span class="modal-heart">💝</span>
+                    <h3 class="modal-title">Our Memories Together</h3>
+                    <span class="modal-heart">💝</span>
+                </div>
+                <div id="mediaModalInner" class="media-modal__inner"></div>
+            </div>
+        </div>
+
+        <!-- Love letter modal popup -->
+        <div id="letterModal" class="letter-modal hidden" aria-hidden="true">
+            <div id="letterModalOverlay" class="letter-modal__overlay"></div>
+            <div class="letter-modal__content" role="dialog" aria-modal="true">
+                <button id="closeLetterModal" class="modal-close letter-modal-close" aria-label="Close letter">✕</button>
+                <div class="letter-paper">
+                    <div class="letter-deco letter-deco--top">💌</div>
+                    <h3 id="letterTitle" class="letter-title"></h3>
+                    <div class="letter-divider">~ ♥ ~</div>
+                    <div id="letterBody" class="letter-body"></div>
+                    <div class="letter-divider">~ ♥ ~</div>
+                    <p id="letterClosing" class="letter-closing"></p>
+                    <div class="letter-deco letter-deco--bottom">🌹</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anniversary letter modal popup -->
+        <div id="annivLetterModal" class="letter-modal hidden" aria-hidden="true">
+            <div id="annivLetterOverlay" class="letter-modal__overlay"></div>
+            <div class="letter-modal__content anniv-letter-content" role="dialog" aria-modal="true">
+                <button id="closeAnnivLetter" class="modal-close letter-modal-close" aria-label="Close letter">✕</button>
+                <div class="letter-paper anniv-paper">
+                    <!-- Header section -->
+                    <div class="anniv-header">
+                        <div class="anniv-zodiac-row">
+                            <span class="anniv-zodiac" id="annivZodiacFrom"></span>
+                            <span class="anniv-label">From:</span>
+                            <span class="anniv-name" id="annivFrom"></span>
+                        </div>
+                        <div class="anniv-heart" id="annivHeart"></div>
+                        <div class="anniv-zodiac-row">
+                            <span class="anniv-zodiac" id="annivZodiacTo"></span>
+                            <span class="anniv-label">To:</span>
+                            <span class="anniv-name" id="annivTo"></span>
+                        </div>
+                        <div class="anniv-date">⏰ Ngày gửi: <span id="annivDate"></span></div>
+                        <div class="anniv-tagline" id="annivTagline"></div>
+                    </div>
+                    <div class="letter-divider">~ ♥ ~</div>
+                    <div id="annivBody" class="letter-body"></div>
+                    <div class="letter-divider">~ ♥ ~</div>
+                    <p id="annivClosing" class="letter-closing"></p>
+                    <div class="letter-deco letter-deco--bottom">💌</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div> <!-- /valentineFlow -->
+
+    <!-- ===== DATE SPINNER PAGE ===== -->
+    <div id="dateSpinnerPage" class="hidden">
+        <button class="back-btn" id="backFromSpinner">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="spinner-container">
+            <h2 class="spinner-title" id="spinnerTitle">Hôm nay đi đâu nè? 🎲</h2>
+            <div class="spinner-wheel-wrapper">
+                <div class="spinner-wheel" id="spinnerWheel">
+                    <!-- Items added by JS -->
+                </div>
+                <div class="spinner-pointer">▼</div>
+            </div>
+            <div class="spinner-result hidden" id="spinnerResult">
+                <span class="spinner-result__emoji" id="spinnerResultEmoji"></span>
+                <p class="spinner-result__text" id="spinnerResultText"></p>
+            </div>
+            <button class="landing-btn spinner-btn spinner-go-btn" id="spinBtn">🎰 Quay ngay!</button>
+        </div>
+    </div>
+
+    <!-- ===== QUIZ PAGE ===== -->
+    <div id="quizPage" class="hidden">
+        <button class="back-btn" id="backFromQuiz">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="quiz-container">
+            <h2 class="quiz-title" id="quizTitle">Quiz tình yêu 🧩</h2>
+            <div class="quiz-progress">
+                <div class="quiz-progress__bar" id="quizProgressBar"></div>
+            </div>
+            <p class="quiz-counter" id="quizCounter">Câu 1 / 6</p>
+            <div class="quiz-card" id="quizCard">
+                <p class="quiz-question" id="quizQuestion"></p>
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Options added by JS -->
+                </div>
+            </div>
+            <div class="quiz-result hidden" id="quizResult">
+                <div class="quiz-result__score">
+                    <span class="quiz-result__num" id="quizScore">0</span>
+                    <span class="quiz-result__total" id="quizTotal">/6</span>
+                </div>
+                <p class="quiz-result__msg" id="quizResultMsg"></p>
+                <button class="landing-btn quiz-btn" id="quizRetryBtn">🔄 Chơi lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MESSAGE BOX PAGE ===== -->
+    <div id="messageBoxPage" class="hidden">
+        <button class="back-btn" id="backFromMessage">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="msgbox-container">
+            <h2 class="msgbox-title" id="msgboxTitle">Hộp thư bí mật 💌</h2>
+            <p class="msgbox-subtitle" id="msgboxSubtitle"></p>
+            <div class="msgbox-input-area">
+                <textarea class="msgbox-textarea" id="msgboxInput" placeholder="Viết lời nhắn yêu thương..." maxlength="500"></textarea>
+                <button class="landing-btn message-btn msgbox-send-btn" id="msgboxSendBtn">💌 Gửi lời nhắn</button>
+            </div>
+            <div class="msgbox-list" id="msgboxList">
+                <!-- Messages added by JS -->
+            </div>
+            <p class="msgbox-empty" id="msgboxEmpty"></p>
+        </div>
+    </div>
+
+    <!-- ===== BUCKET LIST PAGE ===== -->
+    <div id="bucketListPage" class="hidden">
+        <button class="back-btn" id="backFromBucket">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="bucket-container">
+            <h2 class="bucket-title" id="bucketTitle"></h2>
+            <p class="bucket-subtitle" id="bucketSubtitle"></p>
+            <div class="bucket-add">
+                <input type="text" class="bucket-add__input" id="bucketAddInput" maxlength="100">
+                <button class="bucket-add__btn" id="bucketAddBtn">➕ Thêm</button>
+            </div>
+            <div class="bucket-list" id="bucketListItems">
+                <!-- Items added by JS -->
+            </div>
+            <div class="bucket-progress">
+                <div class="bucket-progress__bar" id="bucketProgressBar"></div>
+            </div>
+            <p class="bucket-progress__text" id="bucketProgressText"></p>
+        </div>
+    </div>
+
+    <!-- ===== LOVE STATS PAGE ===== -->
+    <div id="loveStatsPage" class="hidden">
+        <button class="back-btn" id="backFromStats">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="stats-container">
+            <h2 class="stats-title" id="statsTitle"></h2>
+            <p class="stats-subtitle" id="statsSubtitle"></p>
+            <div class="stats-grid" id="statsGrid">
+                <!-- Stats cards added by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOVE REASONS PAGE ===== -->
+    <div id="loveReasonsPage" class="hidden">
+        <button class="back-btn" id="backFromLoveReasons">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="lovereasons-container">
+            <h2 class="lovereasons-title" id="loveReasonsTitle"></h2>
+            <p class="lovereasons-subtitle" id="loveReasonsSubtitle"></p>
+            <div class="lovereasons-progress">
+                <span class="lovereasons-progress__text" id="loveReasonsProgress"></span>
+            </div>
+            <div class="lovereasons-card" id="loveReasonsCard">
+                <div class="lovereasons-card__inner" id="loveReasonsCardInner">
+                    <span class="lovereasons-card__number" id="loveReasonsNumber"></span>
+                    <p class="lovereasons-card__text" id="loveReasonsText"></p>
+                </div>
+            </div>
+            <div class="lovereasons-nav">
+                <button class="lovereasons-nav__btn" id="loveReasonsPrev">‹</button>
+                <button class="lovereasons-nav__btn lovereasons-nav__btn--shuffle" id="loveReasonsShuffle">🎲</button>
+                <button class="lovereasons-nav__btn" id="loveReasonsNext">›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOVE DNA PAGE ===== -->
+    <div id="loveDnaPage" class="hidden">
+        <button class="back-btn" id="backFromDna">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="dna-container">
+            <h2 class="dna-title" id="dnaTitle"></h2>
+            <p class="dna-subtitle" id="dnaSubtitle"></p>
+
+            <!-- DNA Helix Visual -->
+            <div class="dna-helix" id="dnaHelix">
+                <!-- Generated by JS -->
+            </div>
+
+            <!-- Compatibility Score -->
+            <div class="dna-score" id="dnaScore">
+                <span class="dna-score__value" id="dnaScoreValue">0</span>
+                <span class="dna-score__percent">%</span>
+                <p class="dna-score__label">Tương hợp</p>
+            </div>
+
+            <!-- Radar Chart -->
+            <div class="dna-radar-wrap">
+                <canvas id="dnaRadarCanvas" width="300" height="300"></canvas>
+            </div>
+
+            <!-- Trait Cards -->
+            <div class="dna-traits" id="dnaTraits">
+                <!-- Generated by JS -->
+            </div>
+
+            <button class="dna-regenerate-btn" id="dnaRegenerateBtn">🔄 Phân tích lại</button>
+        </div>
+    </div>
+
+    <!-- ===== PROMISE SYSTEM PAGE ===== -->
+    <div id="promisePage" class="hidden">
+        <button class="back-btn" id="backFromPromise">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="promise-container">
+            <h2 class="promise-title" id="promiseTitle"></h2>
+            <p class="promise-subtitle" id="promiseSubtitle"></p>
+
+            <!-- Progress -->
+            <div class="promise-progress">
+                <div class="promise-progress__bar">
+                    <div class="promise-progress__fill" id="promiseProgressFill"></div>
+                </div>
+                <span class="promise-progress__text" id="promiseProgressText"></span>
+            </div>
+
+            <!-- Add new promise -->
+            <div class="promise-add">
+                <input type="text" class="promise-add__input" id="promiseInput" placeholder="Viết lời hứa mới..." maxlength="120">
+                <button class="promise-add__btn" id="promiseAddBtn">💕 Hứa</button>
+            </div>
+
+            <!-- Promise List -->
+            <div class="promise-list" id="promiseList">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RED THREAD OF FATE PAGE ===== -->
+    <div id="redThreadPage" class="hidden">
+        <button class="back-btn back-btn--light" id="backFromRedThread">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+
+        <div class="rt-scroll-wrapper" id="rtScrollWrapper">
+            <!-- HERO SECTION — full screen, avatars + string -->
+            <section class="rt-hero" id="rtHero">
+                <div class="rt-stars" id="rtStars"></div>
+                <h2 class="rt-hero__title" id="redThreadTitle"></h2>
+                <p class="rt-hero__subtitle" id="redThreadSubtitle"></p>
+
+                <div class="rt-hero__stage">
+                    <div class="rt-avatar rt-avatar--a" id="rtAvatarA">
+                        <div class="rt-avatar__glow"></div>
+                        <span class="rt-avatar__emoji"></span>
+                        <span class="rt-avatar__name"></span>
+                    </div>
+
+                    <svg class="rt-hero__svg" id="rtHeroSvg" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="rtGlow">
+                                <feGaussianBlur stdDeviation="4" result="blur"/>
+                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <path id="rtHeroPath" class="rt-string" fill="none" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round" filter="url(#rtGlow)"/>
+                        <path id="rtHeroPathGhost" class="rt-string-ghost" fill="none" stroke="#ff2d55" stroke-width="6" stroke-linecap="round" opacity="0.15"/>
+                    </svg>
+
+                    <div class="rt-avatar rt-avatar--b" id="rtAvatarB">
+                        <div class="rt-avatar__glow"></div>
+                        <span class="rt-avatar__emoji"></span>
+                        <span class="rt-avatar__name"></span>
+                    </div>
+                </div>
+
+                <!-- Particles on the string -->
+                <div class="rt-particles" id="rtParticles"></div>
+
+                <div class="rt-hero__scroll-hint" id="rtScrollHint">
+                    <span>Cuộn xuống để xem câu chuyện</span>
+                    <div class="rt-hero__scroll-arrow"></div>
+                </div>
+            </section>
+
+            <!-- TRANSITION — string flows downward -->
+            <section class="rt-transition">
+                <svg class="rt-transition__svg" viewBox="0 0 100 300" preserveAspectRatio="xMidYMid meet">
+                    <defs><filter id="rtGlow2"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                    <path class="rt-string rt-string--vertical" fill="none" stroke="#ff2d55" stroke-width="2" stroke-linecap="round" filter="url(#rtGlow2)"
+                          d="M 50,0 C 30,50 70,100 50,150 C 30,200 70,250 50,300"/>
+                </svg>
+            </section>
+
+            <!-- TIMELINE — knots along the string -->
+            <section class="rt-timeline" id="rtTimeline">
+                <div class="rt-timeline__line"></div>
+                <div class="rt-timeline__knots" id="rtTimelineKnots">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+
+            <!-- ENDING — string curls into heart -->
+            <section class="rt-ending" id="rtEnding">
+                <svg class="rt-ending__svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+                    <defs><filter id="rtGlow3"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                    <path id="rtHeartPath" class="rt-string rt-heart-string" fill="none" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round" filter="url(#rtGlow3)"
+                          d="M 100,180 C 100,180 20,120 20,70 C 20,30 60,10 100,50 C 140,10 180,30 180,70 C 180,120 100,180 100,180 Z"/>
+                </svg>
+                <p class="rt-ending__msg" id="rtEndMsg"></p>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===== MIRROR REFLECTION PAGE ===== -->
+    <div id="mirrorPage" class="hidden">
+        <button class="back-btn" id="backFromMirror">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="mirror-container">
+            <h2 class="mirror-title" id="mirrorTitle"></h2>
+            <p class="mirror-subtitle" id="mirrorSubtitle"></p>
+
+            <!-- Avatars header -->
+            <div class="mirror-header">
+                <div class="mirror-person mirror-person--a">
+                    <span class="mirror-person__emoji" id="mirrorEmojiA"></span>
+                    <span class="mirror-person__name" id="mirrorNameA"></span>
+                </div>
+                <span class="mirror-vs">🪞</span>
+                <div class="mirror-person mirror-person--b">
+                    <span class="mirror-person__emoji" id="mirrorEmojiB"></span>
+                    <span class="mirror-person__name" id="mirrorNameB"></span>
+                </div>
+            </div>
+
+            <!-- Trait comparison cards -->
+            <div class="mirror-traits" id="mirrorTraits">
+                <!-- Generated by JS -->
+            </div>
+
+            <!-- Compatibility bar -->
+            <div class="mirror-compat">
+                <div class="mirror-compat__label">Mức độ hoàn hảo</div>
+                <div class="mirror-compat__bar">
+                    <div class="mirror-compat__fill" id="mirrorCompatFill"></div>
+                </div>
+                <div class="mirror-compat__score" id="mirrorCompatScore">0%</div>
+            </div>
+
+            <!-- End message -->
+            <div class="mirror-end-msg" id="mirrorEndMsg"></div>
+        </div>
+    </div>
+
+    <!-- ===== APOLOGY EXPERIENCE PAGE ===== -->
+    <div id="apologyPage" class="hidden">
+        <button class="back-btn" id="backFromApology">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+
+        <main class="apology-container">
+            <div class="apology-shell">
+                <header class="apology-hero">
+                    <span class="apology-hero__emoji" id="apologyHeroEmoji">🧸💌</span>
+                    <p class="apology-hero__eyebrow" id="apologyHeroEyebrow"></p>
+                    <h2 class="apology-title" id="apologyTitle"></h2>
+                    <p class="apology-subtitle" id="apologySubtitle"></p>
+                </header>
+
+                <div class="apology-progress" id="apologyProgress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Tiến trình trạm làm hoà">
+                    <div class="apology-progress__track">
+                        <div class="apology-progress__fill" id="apologyProgressFill"></div>
+                    </div>
+                    <span class="apology-progress__text" id="apologyProgressText"></span>
+                </div>
+
+                <section class="apology-stage" id="apologyStageCheckIn" aria-labelledby="apologyCheckInTitle">
+                    <span class="apology-stage__kicker">Bước 1 · Anh muốn nghe em trước</span>
+                    <h3 class="apology-stage__title" id="apologyCheckInTitle"></h3>
+                    <p class="apology-stage__subtitle" id="apologyCheckInSubtitle"></p>
+                    <div class="apology-option-grid" id="apologyFeelingOptions"></div>
+                </section>
+
+                <section class="apology-stage hidden" id="apologyStageLetters" aria-labelledby="apologyLettersTitle">
+                    <span class="apology-stage__kicker">Bước 2 · Ba điều anh cần nói rõ</span>
+                    <h3 class="apology-stage__title" id="apologyLettersTitle">Mình mở từng phong thư nhé?</h3>
+                    <p class="apology-stage__subtitle">Không cần vội. Em có thể dừng lại bất cứ lúc nào.</p>
+                    <div class="apology-note-grid" id="apologyNotes"></div>
+
+                    <article class="apology-letter hidden" id="apologyLetter">
+                        <div class="apology-letter__seal">💌</div>
+                        <p class="apology-letter__label" id="apologyLetterLabel"></p>
+                        <h4 class="apology-letter__title" id="apologyLetterTitle"></h4>
+                        <div class="apology-letter__body" id="apologyLetterBody"></div>
+                        <p class="apology-letter__closing" id="apologyLetterClosing"></p>
+                        <div class="apology-audio-wrap hidden" id="apologyAudioWrap">
+                            <button class="apology-audio-btn" id="apologyAudioBtn" type="button"></button>
+                            <audio id="apologyAudio" preload="none"></audio>
+                        </div>
+                    </article>
+
+                    <div class="apology-stage__actions">
+                        <button class="apology-primary-btn" id="apologyLettersNext" type="button" disabled>Đọc xong rồi, mình đi tiếp nhé</button>
+                    </div>
+                </section>
+
+                <section class="apology-stage hidden" id="apologyStageCare" aria-labelledby="apologyCareTitle">
+                    <span class="apology-stage__kicker">Bước 3 · Anh muốn ở bên em đúng cách</span>
+                    <h3 class="apology-stage__title" id="apologyCareTitle"></h3>
+                    <p class="apology-stage__subtitle" id="apologyCareSubtitle"></p>
+                    <div class="apology-option-grid apology-option-grid--care" id="apologyCareOptions"></div>
+                </section>
+
+                <section class="apology-stage hidden" id="apologyStageResponse" aria-labelledby="apologyResponseTitle">
+                    <span class="apology-stage__kicker">Bước 4 · Quyền lựa chọn ở em</span>
+                    <h3 class="apology-stage__title" id="apologyResponseTitle"></h3>
+                    <p class="apology-stage__subtitle" id="apologyResponseSubtitle"></p>
+                    <div class="apology-option-grid apology-option-grid--response" id="apologyResponseOptions"></div>
+                </section>
+
+                <section class="apology-stage hidden" id="apologyStageOutcome" aria-labelledby="apologyOutcomeTitle" aria-live="polite">
+                    <div class="apology-outcome__icon" id="apologyOutcomeIcon">🌷</div>
+                    <span class="apology-stage__kicker">Bước cuối · Anh đã nghe em</span>
+                    <h3 class="apology-stage__title" id="apologyOutcomeTitle"></h3>
+                    <p class="apology-stage__subtitle" id="apologyOutcomeSubtitle"></p>
+
+                    <article class="apology-repair-card hidden" id="apologyRepairCard">
+                        <p class="apology-repair-card__label" id="apologyRepairLabel"></p>
+                        <h4 class="apology-repair-card__title" id="apologyRepairTitle"></h4>
+                        <p class="apology-repair-card__action" id="apologyRepairAction"></p>
+                        <p class="apology-repair-card__follow-up" id="apologyRepairFollowUp"></p>
+                    </article>
+
+                    <div class="apology-reply-panel hidden" id="apologyReplyPanel">
+                        <label class="apology-reply-panel__label" for="apologyReplyText">Lời em muốn anh nghe</label>
+                        <textarea id="apologyReplyText" rows="5" maxlength="800"></textarea>
+                        <div class="apology-reply-panel__footer">
+                            <span id="apologyReplyCount">0/800</span>
+                            <button class="apology-primary-btn apology-primary-btn--small" id="apologySaveReplyBtn" type="button"></button>
+                        </div>
+                        <p class="apology-reply-panel__status" id="apologyReplyStatus" aria-live="polite"></p>
+                    </div>
+
+                    <div class="apology-outcome__actions">
+                        <button class="apology-secondary-btn" id="apologyRestartBtn" type="button"></button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== RANDOM MEMORY PAGE ===== -->
+    <div id="randomMemoryPage" class="hidden">
+        <button class="back-btn" id="backFromMemory">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+        <div class="memory-container">
+            <h2 class="memory-title" id="memoryTitle"></h2>
+            <div class="memory-card hidden" id="memoryCard">
+                <div class="memory-card__media" id="memoryCardMedia"></div>
+                <p class="memory-card__caption" id="memoryCardCaption"></p>
+                <p class="memory-card__date" id="memoryCardDate"></p>
+            </div>
+            <button class="landing-btn memory-btn memory-draw-btn" id="memoryDrawBtn">🎴 Rút thẻ ký ức</button>
+        </div>
+    </div>
+
+    <!-- ===== TIMED LETTER MODAL ===== -->
+    <div id="timedLetterModal" class="letter-modal hidden" aria-hidden="true">
+        <div id="timedLetterOverlay" class="letter-modal__overlay"></div>
+        <div class="letter-modal__content" role="dialog" aria-modal="true">
+            <button id="closeTimedLetter" class="modal-close letter-modal-close" aria-label="Close">✕</button>
+            <div class="letter-paper">
+                <div class="letter-deco letter-deco--top">💌</div>
+                <h3 id="timedLetterTitle" class="letter-title"></h3>
+                <div class="letter-divider">~ ♥ ~</div>
+                <div id="timedLetterBody" class="letter-body"></div>
+                <div class="letter-divider">~ ♥ ~</div>
+                <p id="timedLetterClosing" class="letter-closing"></p>
+                <div class="letter-deco letter-deco--bottom">🌹</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TIMELINE PAGE (hidden by default) ===== -->
+    <div id="timelinePage" class="hidden">
+        <!-- Back button (floats top-left) -->
+        <button class="back-btn" id="backFromTimeline">
+            <span class="back-btn__arrow">‹</span>
+            <span class="back-btn__text">Quay lại</span>
+        </button>
+
+        <div class="timeline-container">
+            <h2 class="timeline-title" id="timelineTitle">Hành trình yêu thương 💞</h2>
+            <div class="timeline" id="timelineInner">
+                <!-- Milestones will be added by JS -->
+            </div>
+        </div>
+
+        <!-- Milestone gallery modal -->
+        <div id="milestoneModal" class="milestone-modal hidden" aria-hidden="true">
+            <div class="milestone-modal__overlay" id="milestoneModalOverlay"></div>
+            <div class="milestone-modal__content" role="dialog" aria-modal="true">
+                <button class="modal-close milestone-modal-close" id="closeMilestoneModal" aria-label="Close">✕</button>
+                <div class="milestone-modal__header">
+                    <span class="milestone-modal__emoji" id="milestoneModalEmoji"></span>
+                    <h3 class="milestone-modal__title" id="milestoneModalTitle"></h3>
+                    <p class="milestone-modal__date" id="milestoneModalDate"></p>
+                </div>
+                <div class="milestone-modal__grid" id="milestoneModalGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day/Night Toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Chế độ ngày/đêm">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="media-manifest.js"></script>
+    <script src="theme.js"></script>
+    <script src="music-routing.js"></script>
+    <script src="apology-flow.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 

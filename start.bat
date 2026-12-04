@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+echo Scanning folders...
+powershell -ExecutionPolicy Bypass -File "generate-manifest.ps1"
+echo Opening website...
+start "" "index.html"
